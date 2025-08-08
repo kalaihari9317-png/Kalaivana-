@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UPDATE YOUR KNOWLEDGE — T-Shirts</title>
+  <meta name="description" content="Simple one-page t-shirt shop. Customize and host for free." />
+  <style>
+    :root{--accent:#1f7ed0;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans',Arial;line-height:1.45;margin:0;color:#111}
+    header{background:linear-gradient(90deg,rgba(31,126,208,0.95),#0b6fb0);color:#fff;padding:36px 18px;text-align:center}
+    .container{max-width:1000px;margin:24px auto;padding:0 16px}
+    h1{margin:0;font-size:28px}
+    p.lead{color:#e9f4ff;margin:8px 0 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+    .card{border:1px solid #eee;padding:12px;border-radius:10px;background:#fff}
+    .thumb{width:100%;height:220px;object-fit:cover;border-radius:8px}
+    .price{font-weight:700;color:var(--accent)}
+    footer{padding:18px;text-align:center;color:var(--muted);font-size:14px}
+    .cta{display:inline-block;background:#fff;color:var(--accent);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;margin-top:12px}
+    .hero-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center}
+    .hero-card{max-width:640px;text-align:left}
+    form.order{display:grid;gap:8px;padding:12px;border-radius:8px;border:1px solid #eee;background:#fafafa}
+    input,select,textarea{padding:10px;border:1px solid #ddd;border-radius:6px;width:100%}
+    button{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+    .small{font-size:13px;color:var(--muted)}
+    @media (min-width:900px){h1{font-size:36px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>UPDATE YOUR KNOWLEDGE — T-Shirt Shop</h1>
+      <p class="lead">Simple, print-ready designs. Order by WhatsApp or email — no payment gateway required.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-row">
+      <div class="hero-card">
+        <h2 style="margin-top:16px">Featured collection</h2>
+        <p class="small">Choose size and color. Click "Order" to open WhatsApp or "Email Order" to send an order email.</p>
+
+        <div class="grid" style="margin-top:12px">
+          <!-- Product 1 -->
+          <div class="card">
+            <img class="thumb" src="https://images.unsplash.com/photo-1520975684299-7f0d4d0d8a6b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000" alt="Classic T-shirt">
+            <h3 style="margin:8px 0">Classic Tee</h3>
+            <div class="price">₹499</div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button onclick="openOrder('Classic Tee',499)">Order</button>
+              <button style="background:#fff;color:var(--accent);border:1px solid #ddd" onclick="emailOrder('Classic Tee',499)">Email Order</button>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="card">
+            <img class="thumb" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000" alt="V-neck T-shirt">
+            <h3 style="margin:8px 0">Comfort V-neck</h3>
+            <div class="price">₹549</div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button onclick="openOrder('Comfort V-neck',549)">Order</button>
+              <button style="background:#fff;color:var(--accent);border:1px solid #ddd" onclick="emailOrder('Comfort V-neck',549)">Email Order</button>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="card">
+            <img class="thumb" src="https://images.unsplash.com/photo-1520975912968-5b4f4b8b3e0a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000" alt="Printed T-shirt">
+            <h3 style="margin:8px 0">Printed Design</h3>
+            <div class="price">₹599</div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button onclick="openOrder('Printed Design',599)">Order</button>
+              <button style="background:#fff;color:var(--accent);border:1px solid #ddd" onclick="emailOrder('Printed Design',599)">Email Order</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <aside style="min-width:260px;max-width:320px">
+        <h3 style="margin-top:16px">Quick Order</h3>
+        <form class="order" onsubmit="submitForm(event)">
+          <label class="small">Product</label>
+          <input id="product" readonly value="Classic Tee">
+          <label class="small">Your name</label>
+          <input id="name" required placeholder="Your full name">
+          <label class="small">Phone (WhatsApp)</label>
+          <input id="phone" required placeholder="e.g. +91 9XXXXXXXXX">
+          <label class="small">Size</label>
+          <select id="size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+          <label class="small">Color</label>
+          <select id="color"><option>Black</option><option>White</option><option>Navy</option><option>Grey</option></select>
+          <label class="small">Notes (print text / delivery)</label>
+          <textarea id="notes" rows="3" placeholder="Example: Deliver to Chennai..."></textarea>
+          <div style="display:flex;gap:8px">
+            <button type="submit">WhatsApp Order</button>
+            <button type="button" onclick="emailOrder(document.getElementById('product').value, 'custom')" style="background:#fff;color:var(--accent);border:1px solid #ddd">Email Order</button>
+          </div>
+        </form>
+        <p class="small" style="margin-top:8px">You can edit prices, images and contact link in the top of this file. No payment gateway required — accept cash on delivery or bank transfer.</p>
+      </aside>
+    </section>
+
+    <section style="margin-top:28px">
+      <h3>About us</h3>
+      <p class="small">Small local print shop. Custom designs using AI. DM us on WhatsApp or email your design file.</p>
+    </section>
+
+    <section style="margin-top:20px">
+      <h3>Contact</h3>
+      <p class="small">Email: youremail@example.com • WhatsApp: +91XXXXXXXXXX</p>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> UPDATE YOUR KNOWLEDGE — Made with ❤️
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function openOrder(product,price){
+      document.getElementById('product').value = product;
+      const phone = '+919600730095'; // CHANGE: your WhatsApp number (with country code)
+      const size = 'M';
+      const color = 'Black';
+      const msg = `Hi, I want to order *${product}* (₹${price}). Size: ${size}. Color: ${color}. Please confirm.`;
+      const wa = `https://wa.me/${phone.replace(/[^0-9]/g,'')}?text=`+encodeURIComponent(msg);
+      window.open(wa,'_blank');
+    }
+    function emailOrder(product,price){
+      const to = 'kalaihari9317@gmail.com';
+      const subject = `Order: ${product}`;
+      const body = `Product: ${product}%0D%0APrice: ${price}%0D%0AName: %0D%0APhone: %0D%0AAddress: %0D%0ANotes: `;
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${body}`;
+    }
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const product = document.getElementById('product').value;
+      const size = document.getElementById('size').value;
+      const color = document.getElementById('color').value;
+      const notes = document.getElementById('notes').value;
+      const waPhone = '+919600730095'; // CHANGE to your number
+      const msg = `Order from website:\nProduct: ${product} (Size: ${size}, Color: ${color})\nName: ${name}\nPhone: ${phone}\nNotes: ${notes}`;
+      const wa = `https://wa.me/${waPhone.replace(/[^0-9]/g,'')}?text=`+encodeURIComponent(msg);
+      window.open(wa,'_blank');
+    }
+  </script>
+</body>
+</html>
